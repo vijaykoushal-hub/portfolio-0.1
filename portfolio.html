@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vijay Koushal — Portfolio 2025</title>
+  <meta name="description" content="Vijay Koushal — Full‑Stack Developer, Minecraft Event Creator, and Content Creator. 3D portfolio with projects, skills, experience and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d14;           /* Deep space */
+      --bg-2:#0f1220;         /* Panel */
+      --text:#e6e9f2;         /* Primary text */
+      --muted:#a7b0c0;        /* Secondary */
+      --primary:#7c3aed;      /* Electric Purple */
+      --accent:#22d3ee;       /* Neon Cyan */
+      --success:#22c55e;      /* Mint */
+      --warning:#f59e0b;      /* Amber */
+      --danger:#ef4444;       /* Red */
+      --glass:rgba(255,255,255,.06);
+      --glass-stroke:rgba(255,255,255,.12);
+      --radius:22px;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(124,58,237,.12), transparent 60%),
+                  radial-gradient(1000px 600px at 85% 20%, rgba(34,211,238,.12), transparent 60%),
+                  radial-gradient(1000px 700px at 50% 90%, rgba(34,197,94,.10), transparent 60%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1200px; padding:0 24px; margin:0 auto}
+
+    /* ---------- Navbar ---------- */
+    .nav{
+      position:fixed; inset:20px 0 auto; z-index:50;
+      display:flex; justify-content:center; pointer-events:none;
+    }
+    .nav-inner{
+      pointer-events:auto;
+      display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      backdrop-filter: blur(10px);
+      border:1px solid var(--glass-stroke); box-shadow:var(--shadow);
+    }
+    .brand{display:flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px; background:var(--glass); border:1px solid var(--glass-stroke)}
+    .brand .logo{width:22px; height:22px; background:
+      conic-gradient(from 0deg, var(--primary), var(--accent), var(--success), var(--primary));
+      border-radius:6px; box-shadow:0 0 24px rgba(34,211,238,.45)}
+    .nav a.link{padding:8px 12px; border-radius:999px; color:var(--muted)}
+    .nav a.link.active, .nav a.link:hover{color:var(--text); background:var(--glass); border:1px solid var(--glass-stroke)}
+    .hire-btn{padding:10px 14px; border-radius:14px; background:linear-gradient(135deg, var(--primary), var(--accent)); font-weight:600}
+
+    /* ---------- Hero ---------- */
+    .hero{min-height:100svh; display:grid; place-items:center; position:relative}
+    .hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:var(--glass); border:1px solid var(--glass-stroke); color:var(--muted); font-size:13px}
+    .title{font-size:clamp(36px, 7vw, 68px); line-height:1.05; letter-spacing:-.02em; margin:10px 0}
+    .grad{background: linear-gradient(90deg, var(--accent), var(--primary)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .subtitle{color:var(--muted); font-size:clamp(15px, 2vw, 18px)}
+    .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--glass-stroke); background:var(--glass); cursor:pointer; font-weight:600}
+    .btn.primary{background:linear-gradient(135deg, rgba(124,58,237,.9), rgba(34,211,238,.9)); border:none}
+
+    /* 3D Card */
+    .card3d{position:relative; border-radius:var(--radius); padding:20px; aspect-ratio:4/5; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border:1px solid var(--glass-stroke); box-shadow:var(--shadow); transform-style:preserve-3d}
+    .pfp{position:absolute; inset:16px; border-radius:18px; background:url('/img/01.jpeg') center/cover; transform:translateZ(40px); box-shadow:0 10px 30px rgba(0,0,0,.45)}
+    .card-float{
+      position:absolute; right:-14px; top:24px; padding:10px 12px; border-radius:14px; background:var(--glass); border:1px solid var(--glass-stroke); transform:translateZ(70px); font-size:13px
+    }
+
+    /* ---------- Sections ---------- */
+    section{padding:90px 0}
+    .section-title{font-size:28px; margin:0 0 16px}
+    .section-sub{color:var(--muted); margin-bottom:28px}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+    .project{grid-column:span 6; background:var(--glass); border:1px solid var(--glass-stroke); border-radius:20px; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease}
+    .project:hover{transform:translateY(-4px); box-shadow:0 30px 60px rgba(0,0,0,.45)}
+    .project .thumb{position:relative; aspect-ratio:16/9; overflow:hidden}
+    .project .thumb img{width:100%; height:100%; object-fit:cover; filter:saturate(1.05)}
+    .project .body{padding:16px}
+    .chip{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; background:rgba(124,58,237,.16); border:1px solid rgba(124,58,237,.35); font-size:12px; margin-right:8px}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .skill{
+      padding:16px; border-radius:16px; background:var(--glass); border:1px solid var(--glass-stroke)
+    }
+    .meter{height:8px; background:#111522; border-radius:999px; overflow:hidden; margin-top:10px; border:1px solid var(--glass-stroke)}
+    .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--primary))}
+
+    /* Timeline */
+    .timeline{position:relative; margin-top:10px}
+    .timeline:before{content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--accent), transparent)}
+    .t-item{position:relative; margin-left:36px; padding:10px 14px; border-radius:14px; background:var(--glass); border:1px solid var(--glass-stroke); margin-bottom:12px}
+    .t-item:before{content:""; position:absolute; left:-28px; top:12px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px rgba(34,211,238,.8)}
+
+    /* Contact */
+    form{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    form .full{grid-column:1/-1}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--glass-stroke); background:#0e1220; color:var(--text)
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer{padding:26px 0 40px; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr; gap:22px}
+      .project{grid-column:span 12}
+      .skills{grid-template-columns:1fr}
+      .nav{inset:10px 0 auto}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="logo"></span><strong>VK • 2025</strong></div>
+      <a class="link" href="#projects">Projects</a>
+      <a class="link" href="#skills">Skills</a>
+      <a class="link" href="#experience">Experience</a>
+      <a class="link" href="#contact">Contact</a>
+      <a class="hire-btn" href="#contact">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container wrap">
+      <div>
+        <span class="badge">🚀 Available for freelance • 2025</span>
+        <h1 class="title">Hi, I'm <span class="grad">Vijay Koushal</span> —<br/>Full‑Stack Developer & Minecraft Event Creator</h1>
+        <p class="subtitle">I craft fast, modern web apps and engaging gaming experiences. I’ve built MCMatchup, SkillCash (R&D), and create Minecraft content & live streams.
+        </p>
+        <div class="cta-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn">Contact</a>
+          <a href="https://youtube.com" target="_blank" class="btn" rel="noopener">YouTube</a>
+        </div>
+      </div>
+      <div>
+        <div class="card3d" id="tiltCard">
+          <div class="pfp" aria-hidden="true"></div>
+          <div class="card-float">⚡ 5+ yrs • Web & Gaming</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">A selection of my recent work. Tap to open.</p>
+      <div class="grid">
+        <article class="project tilt" data-url="https://mcmatchup.example">
+          <div class="thumb">
+            <img alt="MCMatchup" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600&auto=format&fit=crop"/>
+          </div>
+          <div class="body">
+            <h3>MCMatchup</h3>
+            <p class="section-sub">React + Firebase app to host & manage Minecraft events with auth, leaderboards, and live stats.</p>
+            <span class="chip">React</span><span class="chip">Firebase</span><span class="chip">Tailwind</span>
+          </div>
+        </article>
+        <article class="project tilt" data-url="https://skillcash.example">
+          <div class="thumb">
+            <img alt="SkillCash" src="https://images.unsplash.com/photo-1557431177-36141475c676?q=80&w=1600&auto=format&fit=crop"/>
+          </div>
+          <div class="body">
+            <h3>SkillCash (Prototype)</h3>
+            <p class="section-sub">Skill-based gaming wallet with OTP login, Razorpay coins, and KYC-ready flows.</p>
+            <span class="chip">Auth</span><span class="chip">Firestore</span><span class="chip">Razorpay</span>
+          </div>
+        </article>
+        <article class="project tilt" data-url="https://youtube.com/@v1jy">
+          <div class="thumb">
+            <img alt="Content" src="https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?q=80&w=1600&auto=format&fit=crop"/>
+          </div>
+          <div class="body">
+            <h3>Minecraft Content</h3>
+            <p class="section-sub">Live streams, Shorts, and modded events for the community.</p>
+            <span class="chip">YouTube</span><span class="chip">OBS</span><span class="chip">Canva</span>
+          </div>
+        </article>
+        <article class="project tilt" data-url="#">
+          <div class="thumb">
+            <img alt="Web Tools" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1600&auto=format&fit=crop"/>
+          </div>
+          <div class="body">
+            <h3>Web Tools</h3>
+            <p class="section-sub">Reusable UI kits, animations, and micro‑services for faster builds.</p>
+            <span class="chip">Node</span><span class="chip">Express</span><span class="chip">GSAP</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills & Stack</h2>
+      <p class="section-sub">Always learning. Always shipping.</p>
+      <div class="skills">
+        <div class="skill">
+          <strong>Frontend</strong>
+          <div class="meter"><div class="bar" data-progress="92"></div></div>
+          <p class="section-sub">React, Next, Vite, Tailwind, GSAP</p>
+        </div>
+        <div class="skill">
+          <strong>Backend</strong>
+          <div class="meter"><div class="bar" data-progress="84"></div></div>
+          <p class="section-sub">Node, Express, Firebase, REST</p>
+        </div>
+        <div class="skill">
+          <strong>Gaming</strong>
+          <div class="meter"><div class="bar" data-progress="80"></div></div>
+          <p class="section-sub">Minecraft events, plugins, streaming</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Highlights from recent years.</p>
+      <div class="timeline">
+        <div class="t-item">
+          <strong>2025 • Freelance Full‑Stack</strong>
+          <div class="section-sub">Delivering fast MVPs, dashboards, and event sites for gaming creators.</div>
+        </div>
+        <div class="t-item">
+          <strong>2024 • MCMatchup</strong>
+          <div class="section-sub">Built React + Firebase app with auth, Firestore, and live event modules.</div>
+        </div>
+        <div class="t-item">
+          <strong>2023 • Content Creator</strong>
+          <div class="section-sub">100+ videos/streams focused on Minecraft gameplay and events.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let’s work together</h2>
+      <p class="section-sub">Tell me about your idea. I’ll reply within 24 hours.</p>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input class="full" type="text" name="subject" placeholder="Subject" required>
+        <textarea class="full" name="message" placeholder="Project details…" required></textarea>
+        <button class="btn primary" type="submit">Send Message</button>
+        <a class="btn" href="mailto:vijay@example.com">Or email directly</a>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Vijay Koushal • Built with ❤ in India</div>
+      <div style="display:flex; gap:10px">
+        <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+        <a class="btn" href="https://youtube.com/@v1jy" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js" integrity="sha512-0i5H9s4S8VbQmD0s4R3mVd3Vck8qK5qF4YWeG5b1h7z7nFsu7mK7i1QWzSk2tG0R7pQp0YwqUO9Z0m3kqXb8Uw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll + active links
+    const links = document.querySelectorAll('.nav a.link');
+    links.forEach(a=>a.addEventListener('click', e=>{
+      e.preventDefault();
+      const id = a.getAttribute('href');
+      document.querySelector(id).scrollIntoView({behavior:'smooth'});
+    }));
+    const sections = [...document.querySelectorAll('section, header.hero')];
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = '#'+entry.target.id;
+          links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id));
+        }
+      })
+    },{threshold:.5});
+    sections.forEach(s=>observer.observe(s));
+
+    // 3D tilt on hero card and project cards
+    VanillaTilt.init(document.querySelector('#tiltCard'), { max:25, speed:400, glare:true, 'max-glare':.35, perspective:900});
+    VanillaTilt.init(document.querySelectorAll('.tilt'), { max:12, speed:400, glare:true, 'max-glare':.25, perspective:800});
+
+    // Click card to open
+    document.querySelectorAll('.project').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const url = el.dataset.url; if(!url) return; window.open(url, '_blank');
+      })
+    })
+
+    // Animate skill bars when in view
+    const bars = document.querySelectorAll('.bar');
+    const barObs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const target = e.target; const p = target.dataset.progress || 70;
+          target.style.transition = 'width 1.4s cubic-bezier(.2,.8,.2,1)';
+          setTimeout(()=> target.style.width = p+'%', 120);
+          barObs.unobserve(target);
+        }
+      })
+    }, {threshold:.4});
+    bars.forEach(b=>barObs.observe(b));
+
+    // Simple contact form (no backend): create mailto link
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const name = encodeURIComponent(f.get('name'));
+      const email = encodeURIComponent(f.get('email'));
+      const subject = encodeURIComponent(f.get('subject'));
+      const message = encodeURIComponent(f.get('message'));
+      const body = `From: ${name} (%3C${email}%3E)%0D%0A%0D%0A${message}`;
+      window.location.href = `mailto:vijay@example.com?subject=${subject}&body=${body}`;
+    })
+  </script>
+</body>
+</html>
